@@ -5,6 +5,18 @@ import { CategoriasPage } from "../pages/Categorias/CategoriasPage";
 import { PageHeader } from "../components/ui/PageHeader";
 import CreateProduto from "../pages/Produtos/CreateProduto";
 import CreateCategoria from "../pages/Categorias/CreateCategoria";
+import { EntradasPage } from "../pages/Entrada/Entrada";
+import { TipoEntradaPage } from "../pages/Entrada/TipoEntradaPage";
+import { CategoriasFornecedoresPage } from "../pages/Fonercedor/CategoriaFornecedor/CategoriasFornecedoresPage";
+import CreateCategoriaFornecedor from "../pages/Fonercedor/CategoriaFornecedor/CreateCategoriaFornecedor";
+import { FornecedoresPage } from "../pages/Fonercedor/Fornecedor/FornecedoresPage";
+import CreateFornecedor from "../pages/Fonercedor/Fornecedor/CreateFornecedor";
+import EditFornecedor from "../pages/Fonercedor/Fornecedor/EditFornecedor";
+import ProdutosNFePage from "../pages/Produtos_nf/ProdutosNFePage";
+import ImportarProdutosNFe from "../pages/Produtos_nf/ImportarProdutosNFe";
+import CreateEntradaNFe from "../pages/Entrada/CreateEntradaNFe";
+import { VisualizarEntrada } from "../pages/Entrada/VisualizarEntrada";
+import EditEntrada from "../pages/Entrada/EditEntrada";
 function ComingSoon({ name }: { name: string }) {
   return (
     <>
@@ -37,13 +49,28 @@ export function AppRoutes() {
         path="/configuracoes"
         element={<ComingSoon name="Configurações" />}
       />
+      <Route path="/createProduto" element={<CreateProduto />} />
+      <Route path="/createCategoria" element={<CreateCategoria />} />
+      <Route path="/estoque/entradas" element={<EntradasPage />} />
+      <Route path="/createEntrada" element={<TipoEntradaPage />} />
       <Route
-        path="/createProduto" element={<CreateProduto/>}
+        path="/categoriasFornecedores"
+        element={<CategoriasFornecedoresPage />}
       />
       <Route
-        path="/createCategoria" element={<CreateCategoria/>}
+        path="/createCategoriaFornecedor"
+        element={<CreateCategoriaFornecedor />}
       />
+      <Route path="/fornecedor" element={<FornecedoresPage />} />
+      /createFornecedor
+      <Route path="/createFornecedor" element={<CreateFornecedor />} />
+      <Route path="/editFornecedor/:id" element={<EditFornecedor />} />
+      <Route path="/produtosNFe" element={<ProdutosNFePage />} />
       <Route path="*" element={<Navigate to="/" replace />} />
+      <Route path="/importarProdutosNFe" element={<ImportarProdutosNFe />} />
+      <Route path="/createEntradaNFe" element={<CreateEntradaNFe />} />
+      <Route path="/visualizarEntrada/:id" element={<VisualizarEntrada />} />
+      <Route path="/editEntrada/:id" element={<EditEntrada />} />
     </Routes>
   );
 }
