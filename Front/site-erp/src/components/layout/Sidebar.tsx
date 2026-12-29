@@ -35,6 +35,13 @@ const links = [
     ],
   },
   {
+    label: "Departamento",
+    icon: Package,
+    children: [
+      { to: "/departamento/departamentos", label: "Lista Departamento" },
+    ],
+  },
+  {
     label: "Nfe",
     icon: Truck,
     children: [

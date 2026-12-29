@@ -19,6 +19,9 @@ import { VisualizarEntrada } from "../pages/Entrada/VisualizarEntrada";
 import EditEntrada from "../pages/Entrada/EditEntrada";
 import NotasFiscaisPage from "../pages/Nf/NotasFiscaisPage";
 import CreateEntradaSemNFe from "../pages/Entrada/CreateEntradaSemNFe";
+import DepartamentosPage from "../pages/Departamento/DepartamentosPage";
+import CreateDepartamento from "../pages/Departamento/CreateDepartamento";
+import EditDepartamento from "../pages/Departamento/EditDepartamento";
 function ComingSoon({ name }: { name: string }) {
   return (
     <>
@@ -75,6 +78,9 @@ export function AppRoutes() {
       <Route path="/editEntrada/:id" element={<EditEntrada />} />
       <Route path="/notasFiscais" element={<NotasFiscaisPage />} />
       <Route path="/createEntradaSemNFe" element={<CreateEntradaSemNFe />} />
+      <Route path="/departamento/departamentos" element={<DepartamentosPage />} />
+      <Route path="/departamento/createDepartamento" element={<CreateDepartamento />} />
+      <Route path="/departamento/editDepartamento/:id" element={<EditDepartamento />} />
     </Routes>
   );
 }
