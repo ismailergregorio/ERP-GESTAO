@@ -22,11 +22,16 @@ export function TipoEntradaPage() {
       return;
     }
 
+    if (tipoSelecionado === "SEM_NF") {
+      navigate("/createEntradaSemNFe");
+      return;
+    }
+
     navigate(`/createEntrada/produtos?tipo=${tipoSelecionado}`);
   }
 
   function cancelar() {
-    navigate("/entradas");
+    navigate("/estoque/entradas");
   }
 
   return (

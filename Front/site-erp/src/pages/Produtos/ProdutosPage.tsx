@@ -1,30 +1,32 @@
-import { Plus, Search, Package, Power } from "lucide-react";
+import { Plus, Search, Package, Power, CalendarDays } from "lucide-react";
 import { PageHeader } from "../../components/ui/PageHeader";
 import { NavLink } from "react-router-dom";
 import "./style.css";
 import { useEffect, useState } from "react";
 import type { Product } from "../../types/product";
 import { listarProdutos } from "../../services/productService";
+import { toast } from "react-toastify";
+
 export function ProdutosPage() {
   const [listaProducty, setlistaProducty] = useState<Product[]>([]);
-  const [Loading,setLoading] = useState(false)
+  const [Loading, setLoading] = useState(false);
 
   async function listaProdutos() {
     try {
       setLoading(true);
       const produtos = await listarProdutos();
       setlistaProducty(produtos);
-      console.log(produtos)
     } catch (error) {
-      console.error("Erro ao carregar categorias:", error);
+      console.error("Erro ao carregar produtos:", error);
+      toast.error("Erro ao carregar produtos.");
     } finally {
       setLoading(false);
     }
   }
 
-  useEffect(()=>{
+  useEffect(() => {
     listaProdutos();
-  },[])
+  }, []);
 
   return (
     <>
@@ -38,18 +40,17 @@ export function ProdutosPage() {
           </NavLink>
         }
       />
+
       <section className="panel listing-panel">
         <div className="list-toolbar">
           <label className="filter-search">
             <Search size={17} />
-            <input
-              // value={search}
-              // onChange={(e) => setSearch(e.target.value)}
-              placeholder="Pesquisar produto..."
-            />
+            <input placeholder="Pesquisar produto..." />
           </label>
+
           <span className="muted-label">{listaProducty.length} registros</span>
         </div>
+
         <div className="table-wrap">
           <table>
             <thead>
@@ -58,20 +59,22 @@ export function ProdutosPage() {
                 <th>Estoque atual</th>
                 <th>Estoque mínimo</th>
                 <th>Estoque máximo</th>
+                <th>Possui validade</th>
                 <th>Status</th>
                 <th>Ações</th>
               </tr>
             </thead>
+
             <tbody>
               {Loading ? (
                 <tr>
-                  <td colSpan={6} className="empty-cell">
+                  <td colSpan={7} className="empty-cell">
                     Carregando produtos...
                   </td>
                 </tr>
               ) : listaProducty.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="empty-cell">
+                  <td colSpan={7} className="empty-cell">
                     Nenhum produto encontrado.
                   </td>
                 </tr>
@@ -84,21 +87,36 @@ export function ProdutosPage() {
                       </span>
                       <strong>{p.nome}</strong>
                     </td>
+
                     <td>{p.estoqueAtual}</td>
                     <td>{p.quantMin}</td>
                     <td>{p.quantMax}</td>
+
                     <td>
                       <span
-                        className={`status-pill ${p.ativo ? "done" : "inactive"}`}
+                        className={`status-pill ${
+                          p.possuiValidade ? "done" : "inactive"
+                        }`}
+                      >
+                        <CalendarDays size={13} />
+                        {p.possuiValidade ? "Sim" : "Não"}
+                      </span>
+                    </td>
+
+                    <td>
+                      <span
+                        className={`status-pill ${
+                          p.ativo ? "done" : "inactive"
+                        }`}
                       >
                         {p.ativo ? "Ativo" : "Inativo"}
                       </span>
                     </td>
+
                     <td>
                       <button
                         className="row-action"
                         title="Inativar produto"
-                        // onClick={() => excluir(p.id)}
                         disabled={!p.ativo}
                       >
                         <Power size={16} />

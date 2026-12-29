@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 import {
@@ -40,6 +39,7 @@ const links = [
     icon: Truck,
     children: [
       { to: "/produtosNFe", label: "Produtos NFe" },
+      { to: "/notasFiscais", label: "Nf" },
     ],
   },
   {
@@ -105,7 +105,7 @@ export function Sidebar() {
     setExpanded((prev) =>
       prev.includes(label)
         ? prev.filter((item) => item !== label)
-        : [...prev, label]
+        : [...prev, label],
     );
   }
 
@@ -128,16 +128,11 @@ export function Sidebar() {
 
       {/* Fundo escuro */}
       {mobileOpen && (
-        <div
-          className="sidebar-overlay"
-          onClick={closeMobileMenu}
-        />
+        <div className="sidebar-overlay" onClick={closeMobileMenu} />
       )}
 
       {/* Sidebar */}
-      <aside
-        className={`sidebar ${mobileOpen ? "sidebar-open" : ""}`}
-      >
+      <aside className={`sidebar ${mobileOpen ? "sidebar-open" : ""}`}>
         <div className="brand">
           <Layers3 size={34} />
           <span>
@@ -153,11 +148,10 @@ export function Sidebar() {
               (child) =>
                 location.pathname === child.to ||
                 (child.to !== "/" &&
-                  location.pathname.startsWith(child.to + "/"))
+                  location.pathname.startsWith(child.to + "/")),
             );
 
-            const isOpen =
-              expanded.includes(label) || !!isChildActive;
+            const isOpen = expanded.includes(label) || !!isChildActive;
 
             if (!hasChildren) {
               return (
@@ -191,17 +185,11 @@ export function Sidebar() {
 
                   <ChevronDown
                     size={16}
-                    className={`nav-chevron ${
-                      isOpen ? "rotated" : ""
-                    }`}
+                    className={`nav-chevron ${isOpen ? "rotated" : ""}`}
                   />
                 </button>
 
-                <div
-                  className={`submenu ${
-                    isOpen ? "submenu-open" : ""
-                  }`}
-                >
+                <div className={`submenu ${isOpen ? "submenu-open" : ""}`}>
                   {children!.map((child) => (
                     <NavLink
                       key={child.to}
@@ -209,9 +197,7 @@ export function Sidebar() {
                       end
                       onClick={closeMobileMenu}
                       className={({ isActive }) =>
-                        `submenu-link ${
-                          isActive ? "active" : ""
-                        }`
+                        `submenu-link ${isActive ? "active" : ""}`
                       }
                     >
                       <span className="submenu-dot" />

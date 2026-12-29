@@ -1,3 +1,4 @@
+
 package com.devteciot.erp.produtos.DTO;
 
 import jakarta.validation.constraints.NotBlank;
@@ -23,4 +24,7 @@ public class ProdutoRequestDTO {
     @NotNull(message = "A quantidade máxima é obrigatória")
     @PositiveOrZero(message = "A quantidade máxima não pode ser negativa")
     private Integer quantMax;
+
+    @NotNull(message = "Informe se o produto possui validade")
+    private Boolean possuiValidade;
 }

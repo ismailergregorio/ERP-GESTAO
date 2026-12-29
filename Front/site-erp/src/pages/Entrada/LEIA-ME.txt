@@ -1,0 +1,36 @@
+AJUSTES DE CONTROLE DE VALIDADE — ERP
+
+1) Tipos TypeScript (arquivos do projeto que não estavam dentro do ZIP)
+
+Em src/types/entradaEstoque.ts:
+- Em EntradaNFeProdutoRequest, acrescentar:
+  dataValidade?: string;
+- Em EntradaEstoqueItem, acrescentar:
+  dataValidade?: string | null;
+- Em EntradaEstoqueAtualizacaoRequest.produtos[], acrescentar:
+  dataValidade?: string;
+
+Em src/types/entradaSemNFe.ts:
+- Em EntradaSemNFeProdutoRequest, acrescentar:
+  dataValidade?: string;
+
+2) Backend obrigatório para edição/visualização
+
+O GET /entradas/{id} precisa retornar dataValidade em cada item (EntradaEstoqueItemResponseDTO).
+Sem esse campo, o frontend não consegue preencher a data já salva ao abrir EditEntrada nem exibi-la na visualização.
+O POST e PUT documentados já aceitam dataValidade.
+
+3) Limitação da edição de entrada sem NF
+
+O EditEntrada existente envia PUT /entradas/{id} com chaveAcesso e o contrato documentado do PUT usa EntradaNFeFinalizarRequestDTO.
+Como entrada sem NF não possui chaveAcesso, não alterei o fluxo para simular edição sem NF. É necessário um endpoint/DTO próprio no backend para permitir essa operação.
+
+4) Arquivos alterados
+- CreateEntradaNFe.tsx / CreateEntradaNFe.css
+- CreateEntradaSemNFe.tsx
+- EditEntrada.tsx
+- VisualizarEntrada.tsx
+
+Regra aplicada:
+- Produto com possuiValidade=true: data obrigatória, campo exibido e dataValidade enviada.
+- Produto com possuiValidade=false: campo oculto e dataValidade omitida do payload.

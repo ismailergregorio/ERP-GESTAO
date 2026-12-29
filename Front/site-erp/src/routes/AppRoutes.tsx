@@ -17,6 +17,8 @@ import ImportarProdutosNFe from "../pages/Produtos_nf/ImportarProdutosNFe";
 import CreateEntradaNFe from "../pages/Entrada/CreateEntradaNFe";
 import { VisualizarEntrada } from "../pages/Entrada/VisualizarEntrada";
 import EditEntrada from "../pages/Entrada/EditEntrada";
+import NotasFiscaisPage from "../pages/Nf/NotasFiscaisPage";
+import CreateEntradaSemNFe from "../pages/Entrada/CreateEntradaSemNFe";
 function ComingSoon({ name }: { name: string }) {
   return (
     <>
@@ -71,6 +73,8 @@ export function AppRoutes() {
       <Route path="/createEntradaNFe" element={<CreateEntradaNFe />} />
       <Route path="/visualizarEntrada/:id" element={<VisualizarEntrada />} />
       <Route path="/editEntrada/:id" element={<EditEntrada />} />
+      <Route path="/notasFiscais" element={<NotasFiscaisPage />} />
+      <Route path="/createEntradaSemNFe" element={<CreateEntradaSemNFe />} />
     </Routes>
   );
 }

@@ -1,0 +1,360 @@
+.sem-nf-motivos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 22px 0;
+}
+
+.sem-nf-motivo-card {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 17px;
+  min-height: 105px;
+  border: 1px solid #e1e7ed;
+  border-radius: 9px;
+  background: #fff;
+  text-align: left;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.sem-nf-motivo-card:hover {
+  border-color: #2e5b8b;
+  background: #f8fbfe;
+}
+
+.sem-nf-motivo-card.selected {
+  border-color: #2e5b8b;
+  background: #f0f6fc;
+  box-shadow: 0 0 0 2px rgba(46, 91, 139, 0.08);
+}
+
+.sem-nf-motivo-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 43px;
+  height: 43px;
+  color: #2e5b8b;
+  background: #eaf1f8;
+  border-radius: 8px;
+}
+
+.sem-nf-motivo-card > div:nth-child(2) {
+  flex: 1;
+}
+
+.sem-nf-motivo-card strong {
+  display: block;
+  color: #344054;
+  font-size: 13px;
+}
+
+.sem-nf-motivo-card p {
+  margin: 5px 0 0;
+  color: #84909c;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.sem-nf-radio {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border: 1px solid #cbd5df;
+  border-radius: 50%;
+  color: #fff;
+}
+
+.sem-nf-motivo-card.selected .sem-nf-radio {
+  border-color: #2e5b8b;
+  background: #2e5b8b;
+}
+
+.sem-nf-product-selector {
+  padding: 17px;
+  border: 1px solid #e5ebf0;
+  border-radius: 9px;
+  background: #fafcfd;
+}
+
+.sem-nf-search-area {
+  position: relative;
+  margin-bottom: 16px;
+}
+
+.sem-nf-search-area label,
+.sem-nf-product-fields label {
+  display: block;
+  margin-bottom: 7px;
+  color: #526171;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.sem-nf-search {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 42px;
+  padding: 0 12px;
+  border: 1px solid #dce3e9;
+  border-radius: 7px;
+  background: #fff;
+  color: #82909d;
+}
+
+.sem-nf-search:focus-within {
+  border-color: #2e5b8b;
+  box-shadow: 0 0 0 3px rgba(46, 91, 139, 0.08);
+}
+
+.sem-nf-search input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #344054;
+  font-size: 13px;
+}
+
+.sem-nf-search-results {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  max-height: 250px;
+  overflow-y: auto;
+  margin-top: 5px;
+  border: 1px solid #dfe6ed;
+  border-radius: 7px;
+  background: #fff;
+  box-shadow: 0 8px 20px rgba(30, 55, 80, 0.12);
+}
+
+.sem-nf-search-results > p {
+  padding: 12px;
+  color: #87919c;
+  font-size: 12px;
+}
+
+.sem-nf-product-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 11px 13px;
+  border: none;
+  border-bottom: 1px solid #edf0f3;
+  background: #fff;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sem-nf-product-option:hover,
+.sem-nf-product-option.selected {
+  background: #f0f6fc;
+}
+
+.sem-nf-product-option > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sem-nf-product-option strong {
+  color: #344054;
+  font-size: 12px;
+}
+
+.sem-nf-product-option span {
+  color: #8995a1;
+  font-size: 11px;
+}
+
+.sem-nf-product-option > svg {
+  color: #2e5b8b;
+  opacity: 0;
+}
+
+.sem-nf-product-option.selected > svg {
+  opacity: 1;
+}
+
+.sem-nf-product-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  align-items: end;
+  gap: 13px;
+}
+
+.sem-nf-product-fields input {
+  width: 100%;
+  height: 40px;
+  padding: 0 11px;
+  border: 1px solid #dce3e9;
+  border-radius: 6px;
+  outline: none;
+  color: #344054;
+  background: #fff;
+}
+
+.sem-nf-product-fields input:focus {
+  border-color: #2e5b8b;
+}
+
+.sem-nf-add-button {
+  height: 40px;
+  white-space: nowrap;
+}
+
+.sem-nf-selected-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 24px 0 12px;
+}
+
+.sem-nf-selected-header h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: #344054;
+  font-size: 14px;
+}
+
+.sem-nf-selected-header span {
+  color: #87919c;
+  font-size: 12px;
+}
+
+.sem-nf-table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+  font-size: 12px;
+}
+
+.sem-nf-table thead {
+  background: #f1f4f7;
+}
+
+.sem-nf-table th {
+  padding: 12px 10px;
+  text-align: left;
+  color: #526171;
+  font-weight: 600;
+}
+
+.sem-nf-table td {
+  padding: 12px 10px;
+  border-bottom: 1px solid #edf0f3;
+  color: #344054;
+}
+
+.sem-nf-table td:first-child strong {
+  display: block;
+  font-weight: 600;
+}
+
+.sem-nf-table td:first-child small {
+  display: block;
+  margin-top: 4px;
+  color: #8995a1;
+  font-size: 10px;
+}
+
+.sem-nf-table td input {
+  width: 100px;
+  height: 34px;
+  padding: 0 8px;
+  border: 1px solid #dce3e9;
+  border-radius: 5px;
+  outline: none;
+  color: #344054;
+}
+
+.sem-nf-table td input:focus {
+  border-color: #2e5b8b;
+}
+
+.sem-nf-total {
+  font-weight: 600;
+  color: #2e5b8b !important;
+}
+
+.sem-nf-remove {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 31px;
+  height: 31px;
+  border: none;
+  border-radius: 5px;
+  color: #c45d5d;
+  background: #fff0f0;
+  cursor: pointer;
+}
+
+.sem-nf-remove:hover {
+  color: #fff;
+  background: #c45d5d;
+}
+
+.sem-nf-empty {
+  padding: 30px !important;
+  text-align: center;
+  color: #8995a1 !important;
+}
+
+.sem-nf-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 17px;
+}
+
+.sem-nf-summary > div {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 14px;
+  border: 1px solid #e5ebf0;
+  border-radius: 7px;
+  background: #fafcfd;
+}
+
+.sem-nf-summary span {
+  color: #87919c;
+  font-size: 11px;
+}
+
+.sem-nf-summary strong {
+  color: #344054;
+  font-size: 17px;
+}
+
+@media (max-width: 700px) {
+  .sem-nf-motivos {
+    grid-template-columns: 1fr;
+  }
+
+  .sem-nf-product-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .sem-nf-add-button {
+    width: 100%;
+  }
+
+  .sem-nf-summary {
+    grid-template-columns: 1fr;
+  }
+}

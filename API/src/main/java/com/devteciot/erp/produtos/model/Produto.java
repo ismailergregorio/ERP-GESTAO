@@ -1,6 +1,5 @@
 package com.devteciot.erp.produtos.model;
 
-
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -40,7 +39,7 @@ public class Produto {
     @CreatedDate
     @Column(name = "data_criacao", nullable = false, updatable = false)
     private LocalDateTime dataCriacao;
-    
+
     @LastModifiedDate
     @Column(name = "data_atualizacao")
     private LocalDateTime dataAtualizacao;
@@ -58,4 +57,8 @@ public class Produto {
     @Builder.Default
     @Column(name = "ativo", nullable = false)
     private Boolean ativo = true;
+
+    @Builder.Default
+    @Column(name = "possui_validade", nullable = false)
+    private Boolean possuiValidade = false;
 }

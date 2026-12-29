@@ -1,3 +1,4 @@
+
 package com.devteciot.erp.produtos.DTO;
 
 import lombok.Builder;
@@ -26,6 +27,8 @@ public class ProdutoResponseDTO {
     private Integer quantMax;
 
     private Integer estoqueAtual;
+
+    private Boolean possuiValidade;
 
     private Boolean ativo;
 }

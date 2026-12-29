@@ -1,4 +1,3 @@
-
 import { useEffect, useState, type FormEvent } from "react";
 import axios from "axios";
 import { toast } from "react-toastify";
@@ -9,6 +8,7 @@ import {
   Loader2,
   Tag,
   Boxes,
+  CalendarDays,
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
@@ -30,6 +30,7 @@ export default function CreateProduto() {
     idCategoria: 0,
     quantMin: 1,
     quantMax: 20,
+    possuiValidade: false,
   });
 
   useEffect(() => {
@@ -38,7 +39,6 @@ export default function CreateProduto() {
         setLoading(true);
 
         const dados = await listarCategorias();
-
         setCategorias(dados.filter((categoria) => categoria.ativo));
       } catch (error) {
         console.error("Erro ao carregar categorias:", error);
@@ -52,13 +52,20 @@ export default function CreateProduto() {
   }, []);
 
   function handleChange(
-    event: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
+    event: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>,
   ) {
     const { name, value } = event.target;
 
     setForm((prev) => ({
       ...prev,
       [name]: name === "nome" ? value : Number(value),
+    }));
+  }
+
+  function handleValidadeChange(value: boolean) {
+    setForm((prev) => ({
+      ...prev,
+      possuiValidade: value,
     }));
   }
 
@@ -81,9 +88,7 @@ export default function CreateProduto() {
     }
 
     if (form.quantMax < form.quantMin) {
-      toast.warning(
-        "A quantidade máxima deve ser maior ou igual à mínima."
-      );
+      toast.warning("A quantidade máxima deve ser maior ou igual à mínima.");
       return;
     }
 
@@ -95,6 +100,7 @@ export default function CreateProduto() {
         idCategoria: form.idCategoria,
         quantMin: form.quantMin,
         quantMax: form.quantMax,
+        possuiValidade: form.possuiValidade,
       };
 
       await createProduct(payload);
@@ -106,8 +112,7 @@ export default function CreateProduto() {
 
       if (axios.isAxiosError(error)) {
         toast.error(
-          error.response?.data?.message ||
-            "Erro ao cadastrar produto."
+          error.response?.data?.message || "Erro ao cadastrar produto.",
         );
       } else {
         toast.error("Erro inesperado ao cadastrar produto.");
@@ -153,8 +158,7 @@ export default function CreateProduto() {
 
           <div className="cp-field cp-full">
             <label>
-              <Tag size={14} style={{ display: "inline" }} />
-              {" "}Categoria *
+              <Tag size={14} style={{ display: "inline" }} /> Categoria *
             </label>
 
             <select
@@ -204,6 +208,29 @@ export default function CreateProduto() {
               onChange={handleChange}
               required
             />
+          </div>
+
+          <div className="cp-field cp-full">
+            <label>
+              <CalendarDays size={14} style={{ display: "inline" }} /> Este
+              produto possui validade? *
+            </label>
+
+            <select
+              value={String(form.possuiValidade)}
+              onChange={(event) =>
+                handleValidadeChange(event.target.value === "true")
+              }
+              required
+            >
+              <option value="false">Não</option>
+              <option value="true">Sim</option>
+            </select>
+
+            <small>
+              Informe se este produto possui data de validade que deverá ser
+              controlada pelo estoque.
+            </small>
           </div>
         </div>
 

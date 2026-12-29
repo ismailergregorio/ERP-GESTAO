@@ -1,3 +1,4 @@
+
 package com.devteciot.erp.entrada.entrada_estoque.model;
 
 import com.devteciot.erp.fornecedor.model.Fornecedor;
@@ -28,8 +29,9 @@ public class EntradaEstoque {
     @Column(name = "tipo_entrada", nullable = false, length = 20)
     private TipoEntrada tipoEntrada;
 
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "fornecedor_id", nullable = false)
+    // Fornecedor obrigatório para NF-e, opcional para SEM_NF.
+    @ManyToOne(fetch = FetchType.LAZY, optional = true)
+    @JoinColumn(name = "fornecedor_id", nullable = true)
     private Fornecedor fornecedor;
 
     @Column(name = "numero_nf", length = 20)
@@ -50,8 +52,9 @@ public class EntradaEstoque {
     @Column(name = "quantidade_itens", nullable = false)
     private Integer quantidadeItens;
 
-    @Column(length = 500)
-    private String motivo;
+    @Enumerated(EnumType.STRING)
+    @Column(name = "motivo", length = 40)
+    private MotivoEntrada motivo;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "rateio_status", nullable = false, length = 20)
@@ -65,11 +68,16 @@ public class EntradaEstoque {
     private Boolean ativo = true;
 
     @Builder.Default
-    @OneToMany(mappedBy = "entrada", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(
+        mappedBy = "entrada",
+        cascade = CascadeType.ALL,
+        orphanRemoval = true
+    )
     private List<EntradaEstoqueItem> itens = new ArrayList<>();
 
     @PrePersist
     public void prePersist() {
+
         if (dataCriacao == null) {
             dataCriacao = LocalDateTime.now();
         }
@@ -99,5 +107,12 @@ public class EntradaEstoque {
     public enum RateioStatus {
         PENDENTE,
         REALIZADO
+    }
+
+    public enum MotivoEntrada {
+        COMPRA_SEM_NOTA_FISCAL,
+        DEVOLUCAO_PRODUTO,
+        AJUSTE_ESTOQUE,
+        OUTROS
     }
 }

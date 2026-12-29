@@ -52,6 +52,7 @@ const MAX_FILE_SIZE = 5 * 1024 * 1024;
 type ProdutoEntrada = EntradaNFePreviewProduto & {
   produtoSelecionadoId: number | null;
   quantidadeRecebida: number;
+  dataValidade: string;
 };
 
 const etapas = [
@@ -177,6 +178,7 @@ export default function CreateEntradaNFe() {
             ...item,
             produtoSelecionadoId: produtoAtivo?.id ?? null,
             quantidadeRecebida: item.quantidadeNota,
+            dataValidade: "",
           };
         }
       );
@@ -312,6 +314,16 @@ export default function CreateEntradaNFe() {
       return false;
     }
 
+    const validadeAusente = produtos.some((item) => {
+      const produto = produtosERP.find((p) => p.id === item.produtoSelecionadoId);
+      return produto?.possuiValidade && !item.dataValidade;
+    });
+
+    if (validadeAusente) {
+      toast.warning("Informe a data de validade de todos os produtos que possuem validade.");
+      return false;
+    }
+
     return true;
   }
 
@@ -335,6 +347,9 @@ export default function CreateEntradaNFe() {
         codigoFornecedor: produto.codigoFornecedor,
         produtoId: produto.produtoSelecionadoId!,
         quantidadeRecebida: produto.quantidadeRecebida,
+        ...(produtosERP.find((p) => p.id === produto.produtoSelecionadoId)?.possuiValidade
+          ? { dataValidade: produto.dataValidade }
+          : {}),
       })),
     };
 
@@ -422,7 +437,7 @@ export default function CreateEntradaNFe() {
             <div className="entrada-actions">
               <button
                 className="entrada-btn entrada-btn-primary"
-                onClick={() => navigate("/entradas")}
+                onClick={() => navigate("/estoque/entradas")}
               >
                 Ver entradas
               </button>
@@ -446,7 +461,7 @@ export default function CreateEntradaNFe() {
         title="Entrada de estoque"
         description="Registre entradas de produtos através de uma NF-e."
         action={
-          <NavLink to="/entradas" className="primary-button">
+          <NavLink to="/estoque/entradas" className="primary-button">
             <ArrowLeft size={17} />
             Listar entradas
           </NavLink>
@@ -577,7 +592,7 @@ export default function CreateEntradaNFe() {
             <div className="entrada-footer">
               <button
                 className="entrada-btn entrada-btn-secondary"
-                onClick={() => navigate("/entradas")}
+                onClick={() => navigate("/estoque/entradas")}
               >
                 Cancelar
               </button>
@@ -945,6 +960,21 @@ export default function CreateEntradaNFe() {
                             }
                           />
                         </div>
+
+                        {produtoVinculado?.possuiValidade && (
+                          <div className="entrada-validity-field">
+                            <label>Data de validade *</label>
+                            <input
+                              type="date"
+                              value={item.dataValidade}
+                              onChange={(event) =>
+                                atualizarProduto(item.codigoFornecedor, {
+                                  dataValidade: event.target.value,
+                                })
+                              }
+                            />
+                          </div>
+                        )}
                       </div>
                     </div>
                   );
@@ -1038,6 +1068,7 @@ export default function CreateEntradaNFe() {
                 <div className="entrada-review-table-header">
                   <span>Produto ERP</span>
                   <span>Quantidade recebida</span>
+                  <span>Validade</span>
                   <span>Valor na NF</span>
                 </div>
 
@@ -1053,6 +1084,7 @@ export default function CreateEntradaNFe() {
                     >
                       <strong>{produto?.nome || "Não vinculado"}</strong>
                       <span>{item.quantidadeRecebida}</span>
+                      <span>{produto?.possuiValidade ? (item.dataValidade || "Não informada") : "—"}</span>
                       <span>{formatarMoeda(item.valorTotal)}</span>
                     </div>
                   );

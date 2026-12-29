@@ -7,6 +7,7 @@ import jakarta.validation.Valid;
 import jakarta.validation.constraints.*;
 
 import java.util.List;
+import java.time.LocalDate;
 
 @Getter
 @Setter
@@ -41,5 +42,7 @@ public class EntradaNFeFinalizarRequestDTO {
         @NotNull(message = "Informe a quantidade recebida.")
         @PositiveOrZero(message = "A quantidade recebida não pode ser negativa.")
         private Integer quantidadeRecebida;
+
+        private LocalDate dataValidade;
     }
 }

@@ -58,7 +58,7 @@ export function VisualizarEntrada() {
     return (
       <div className="entry-detail-empty">
         <p>Entrada não encontrada.</p>
-        <button onClick={() => navigate("/entradas")}>
+        <button onClick={() => navigate("/estoque/entradas")}>
           Voltar
         </button>
       </div>
@@ -73,7 +73,7 @@ export function VisualizarEntrada() {
         action={
           <button
             className="entry-detail-back"
-            onClick={() => navigate("/entradas")}
+            onClick={() => navigate("/estoque/entradas")}
           >
             <ArrowLeft size={17} />
             Voltar
@@ -205,6 +205,7 @@ export function VisualizarEntrada() {
                   <th>Qtd. recebida</th>
                   <th>Unidade</th>
                   <th>Valor unitário</th>
+                  <th>Data de validade</th>
                   <th>Valor total</th>
                 </tr>
               </thead>
@@ -220,12 +221,13 @@ export function VisualizarEntrada() {
                       <td>{item.quantidadeRecebida}</td>
                       <td>{item.unidade}</td>
                       <td>{moeda(item.valorUnitario)}</td>
+                      <td>{item.dataValidade ? data(item.dataValidade) : "—"}</td>
                       <td>{moeda(item.valorTotal)}</td>
                     </tr>
                   ))
                 ) : (
                   <tr>
-                    <td colSpan={8} className="empty-cell">
+                    <td colSpan={9} className="empty-cell">
                       Nenhum produto encontrado.
                     </td>
                   </tr>

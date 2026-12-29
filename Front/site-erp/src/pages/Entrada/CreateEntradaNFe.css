@@ -687,7 +687,7 @@
 .entrada-review-table-header,
 .entrada-review-table-row {
   display: grid;
-  grid-template-columns: 1fr 180px 150px;
+  grid-template-columns: 1fr 180px 160px 150px;
   gap: 12px;
   min-width: 500px;
   padding: 13px;
@@ -839,4 +839,36 @@
   .entrada-btn {
     width: 100%;
   }
+}
+
+
+/* Campo de validade do produto */
+.entrada-validity-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 190px;
+}
+
+.entrada-validity-field label {
+  color: #344054;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.entrada-validity-field input {
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 11px;
+  border: 1px solid #d0d5dd;
+  border-radius: 8px;
+  background: #fff;
+  color: #344054;
+  font: inherit;
+}
+
+.entrada-validity-field input:focus {
+  outline: none;
+  border-color: #2e5b8b;
+  box-shadow: 0 0 0 3px rgba(46, 91, 139, 0.12);
 }

@@ -4,6 +4,7 @@ export interface CreateProduct {
   idCategoria: number;
   quantMin: number;
   quantMax: number;
+  possuiValidade: boolean;
 }
 
 export interface Product {
@@ -16,5 +17,7 @@ export interface Product {
   quantMin: number;
   quantMax: number;
   estoqueAtual: number;
+  possuiValidade: boolean;
   ativo: boolean;
 }
+

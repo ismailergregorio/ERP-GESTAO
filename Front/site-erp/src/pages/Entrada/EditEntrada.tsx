@@ -37,6 +37,7 @@ interface ProdutoEdicao {
   produtoId: number | null;
   quantidadeNota: number;
   quantidadeRecebida: number;
+  dataValidade: string;
   unidade: string;
   valorUnitario: number;
   valorTotal: number;
@@ -61,7 +62,7 @@ export default function EditEntrada() {
   const carregarDados = useCallback(async () => {
     if (!id || !Number.isInteger(Number(id)) || Number(id) <= 0) {
       toast.error("Identificação da entrada inválida.");
-      navigate("/entradas");
+      navigate("/estoque/entradas");
       return;
     }
 
@@ -87,6 +88,7 @@ export default function EditEntrada() {
           produtoId: item.produtoId ?? null,
           quantidadeNota: item.quantidadeNota,
           quantidadeRecebida: item.quantidadeRecebida,
+          dataValidade: item.dataValidade ?? "",
           unidade: item.unidade,
           valorUnitario: item.valorUnitario,
           valorTotal: item.valorTotal,
@@ -223,6 +225,16 @@ export default function EditEntrada() {
       return false;
     }
 
+    const validadeAusente = produtos.some((item) => {
+      const produto = produtosERP.find((p) => p.id === item.produtoId);
+      return produto?.possuiValidade && !item.dataValidade;
+    });
+
+    if (validadeAusente) {
+      toast.warning("Informe a data de validade de todos os produtos que possuem validade.");
+      return false;
+    }
+
     if (!entrada.chaveAcesso) {
       toast.error("A entrada não possui chave de acesso.");
       return false;
@@ -242,6 +254,9 @@ export default function EditEntrada() {
         codigoFornecedor: item.codigoFornecedor,
         produtoId: item.produtoId!,
         quantidadeRecebida: item.quantidadeRecebida,
+        ...(produtosERP.find((p) => p.id === item.produtoId)?.possuiValidade
+          ? { dataValidade: item.dataValidade }
+          : {}),
       })),
     };
 
@@ -295,7 +310,7 @@ export default function EditEntrada() {
 
           <button
             className="entrada-btn entrada-btn-primary"
-            onClick={() => navigate("/entradas")}
+            onClick={() => navigate("/estoque/entradas")}
           >
             <ArrowLeft size={18} />
             Voltar para entradas
@@ -314,7 +329,7 @@ export default function EditEntrada() {
 
           <button
             className="entrada-btn entrada-btn-primary"
-            onClick={() => navigate("/entradas")}
+            onClick={() => navigate("/estoque/entradas")}
           >
             <ArrowLeft size={18} />
             Voltar para entradas
@@ -645,6 +660,21 @@ export default function EditEntrada() {
                           }
                         />
                       </div>
+
+                      {produtoVinculado?.possuiValidade && (
+                        <div className="entrada-validity-field">
+                          <label>Data de validade *</label>
+                          <input
+                            type="date"
+                            value={item.dataValidade}
+                            onChange={(event) =>
+                              atualizarProduto(item.id, {
+                                dataValidade: event.target.value,
+                              })
+                            }
+                          />
+                        </div>
+                      )}
                     </div>
                   </div>
                 );
@@ -665,7 +695,7 @@ export default function EditEntrada() {
             <button
               type="button"
               className="entrada-btn entrada-btn-secondary"
-              onClick={() => navigate(`/visualizarEntrada/${entrada.id}`)}
+              onClick={() => navigate(`/estoque/entradas`)}
               disabled={salvando}
             >
               <ArrowLeft size={18} />
